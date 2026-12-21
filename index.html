@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Everrett Garrett — Engineering Portfolio</title>
-<meta name="claude:search" content="A personal engineering portfolio website for a mechanical engineering student, laid out as one scrolling page. It shows a multi-drone collision avoidance simulator with charts and flight-path figures, a servo-driven robotic arm and a robot turret part rendered from CAD, a build photo and video, and a skills and coursework section. Light page with orange accents, like a printed engineering sheet.">
+<meta name="claude:search" content="A personal engineering portfolio website for a mechanical engineering student, laid out as one scrolling page. It shows a multi-drone collision avoidance simulator with charts and flight-path figures, a servo-driven robotic arm, and a robot turret's ball-feed system and gimbal part rendered from CAD, a build photo and video, and a skills and coursework section. Light page with orange accents, like a printed engineering sheet.">
 <style>
 @font-face{font-family:Plex;src:url(fonts/sans-400.woff2) format('woff2');font-weight:400}
 @font-face{font-family:Plex;src:url(fonts/sans-500.woff2) format('woff2');font-weight:500}
@@ -371,7 +371,7 @@ ul.tight{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px}
 .specs div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .specs dt,.specs span:first-child{color:var(--ink2)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px}.legend span{display:flex;align-items:center;gap:7px}
-.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent)}
 .parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
 .parts div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
 .parts img{width:64px;height:58px;object-fit:contain}.parts b{display:block;font-size:14.5px;font-weight:600}
@@ -419,9 +419,66 @@ ul.tight{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px}
 .renders img{width:100%;aspect-ratio:1.05;object-fit:contain}
 .turret video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#111316}
 @media(max-width:820px){.turret{grid-template-columns:minmax(0,1fr)}.turret figure.vid{max-width:360px}}
+.feed{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start}
+.pinned{position:relative}
+.pinned .pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#181b1e;color:#fbfaf7;font-size:14px;font-weight:600;line-height:28px;text-align:center;box-shadow:0 0 0 3px #fbfaf7}
+ol.path{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:15px}
+ol.path li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:baseline}
+ol.path .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;line-height:24px;text-align:center;align-self:start}
+.details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.details img{width:100%;aspect-ratio:1.15;object-fit:contain}
+.next{max-width:none;margin-top:clamp(48px,7vw,88px);padding-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+@media(max-width:820px){.feed{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pinned .pin{width:22px;height:22px;font-size:12px;line-height:22px;box-shadow:0 0 0 2px #fbfaf7}.details{gap:10px}}
 </style>
 <section class="band" id="turret"><div class="wrap">
-  <div class="head">
+  <div class="head" id="feed">
+    <h2>RoboMasters turret: feed system</h2>
+    <div class="tags">UTA Robotics Club · RoboMasters team · Fall 2026 · three rounds of prototypes</div>
+  </div>
+  <div class="feed">
+    <div>
+      <figure class="plate" style="margin:0">
+        <div class="pinned">
+          <img src="img/feed_hero.png" width="1400" height="1276" alt="Render of the feed system: an open hopper with the agitator wheel in its floor, a curved guide running up the outside of the hopper to the pitch motor, the T-barrel on the pitch axis, and the two flywheels at the front. My redesigned parts are orange.">
+          <span class="pin" aria-hidden="true" style="left:39.6%;top:58.2%">1</span>
+          <span class="pin" aria-hidden="true" style="left:65.9%;top:74%">2</span>
+          <span class="pin" aria-hidden="true" style="left:82.8%;top:36.7%">3</span>
+          <span class="pin" aria-hidden="true" style="left:38.5%;top:27.8%">4</span>
+          <span class="pin" aria-hidden="true" style="left:24.2%;top:15.5%">5</span>
+        </div>
+        <figcaption class="small" style="color:#555a61">Feed system from the hopper to the flywheels · hopper 200 × 153 × 340 mm</figcaption>
+      </figure>
+      <div class="legend">
+        <span><i class="sw" style="background:#ea7c3f"></i>feed system I redesigned</span>
+        <span><i class="sw" style="background:#393d44"></i>motors</span>
+        <span><i class="sw" style="background:#acb2b9"></i>bearings, spacers and axle</span>
+        <span><i class="sw" style="background:#c6cbd1"></i>flywheel module</span>
+      </div>
+      <div class="details">
+        <figure class="plate" style="margin:0"><img src="img/feed_agitator.png" width="574" height="760" alt="Render of the agitator pulled apart: the eight-lobed wheel above its round housing, which has a side outlet, and the M2006 motor below"><figcaption class="small" style="color:#555a61">Agitator, pulled apart: wheel, housing and M2006 drive</figcaption></figure>
+        <figure class="plate" style="margin:0"><img src="img/feed_tbarrel.png" width="900" height="778" alt="Render of the T-barrel with its top plates removed, showing a curved channel that starts at the pitch motor and turns toward the front"><figcaption class="small" style="color:#555a61">T-barrel, top plates off: the curved channel turns balls toward the flywheels</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <p>The turret’s neck motors were carrying too much torque, and the extra current draw was causing brownouts. I redesigned the feed system to fix it. The old design fed the barrel by gravity; the new one is motorized, with the hopper sitting low, close to the turret’s center of gravity.</p>
+      <ol class="path">
+        <li><span class="n">1</span><span><b>Hopper.</b> Holds the balls; its floor leads them into the agitator.</span></li>
+        <li><span class="n">2</span><span><b>Agitator.</b> A wheel with two-way feeding, driven by an M2006 motor, pushes balls out of the hopper.</span></li>
+        <li><span class="n">3</span><span><b>Side guide.</b> Carries the balls up the outside of the hopper to the pitch axis.</span></li>
+        <li><span class="n">4</span><span><b>T-barrel.</b> Takes the balls in along the pitch axis and turns them toward the flywheels.</span></li>
+        <li><span class="n">5</span><span><b>Flywheels.</b> Launch each ball. The barrel past them isn’t shown.</span></li>
+      </ol>
+      <ul class="tight" style="margin-top:22px">
+        <li>Replaced the gravity feed with a motorized one and moved the hopper close to the center of gravity, cutting the torque on the neck motors and the brownouts it caused</li>
+        <li>Designed a new agitator with two-way feeding</li>
+        <li>Reworked the barrel so agitation happens only at the outtake, not through the whole hopper-and-barrel system</li>
+        <li>Took the design through three rounds of prototypes</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="head next">
     <h2>RoboMasters turret: gimbal neck</h2>
     <div class="tags">UTA Robotics Club · RoboMasters team · Fall 2025 · SolidWorks · built and competed</div>
   </div>
